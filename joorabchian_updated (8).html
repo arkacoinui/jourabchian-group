@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joorabchian Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #E8B800;
+      --orange: #E07000;
+      --bg1: #181818;
+      --bg2: #1f1f1f;
+      --bg3: #242424;
+      --text: #e8e8e8;
+      --muted: #aaaaaa;
+      --max-w: 1140px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg1);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 32px;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: #111;
+      border-bottom: 1px solid #2a2a2a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .03em;
+      white-space: nowrap;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color .2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: #fff; }
+
+    .btn-nav {
+      background: var(--orange);
+      color: #fff;
+      padding: 7px 22px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: .03em;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .btn-nav:hover { background: #c55f00; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: .3s;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+      padding: 16px 32px 20px;
+      gap: 14px;
+    }
+    .mobile-menu a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .mobile-menu a:hover { color: #fff; }
+    .mobile-menu .btn-nav {
+      align-self: flex-start;
+      margin-top: 4px;
+      color: #fff;
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 32px;
+      background:
+        linear-gradient(rgba(15,15,15,.75), rgba(15,15,15,.75)),
+        url('hero.jpg') center/cover no-repeat;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      min-height: 1.5em;
+      text-align: center;
+    }
+    .hero p {
+      font-size: 15px;
+      color: #bbb;
+      line-height: 1.85;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* ── SECTIONS GENERAL ── */
+    .sec { padding: 60px 0; }
+    .sec-dark  { background: var(--bg2); }
+    .sec-dark2 { background: var(--bg3); }
+
+    .sec-heading {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .sec-text {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 100%;
+    }
+    .two-col .text-col { padding: 16px 0; }
+
+    /* ── TWO-COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+    .two-col .text-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .img-box {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #2a2a2a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .goal-section {
+      background: #fff;
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .goal-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .goal-section p {
+      font-size: 15px;
+      color: #111;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.85;
+      text-align: left;
+    }
+
+    .gallery-section { background: #000; padding: 60px 0; }
+    .gallery-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: .02em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .g-item {
+      aspect-ratio: 4/3;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .g-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-more {
+      text-align: right;
+      margin-top: 20px;
+    }
+    .btn-more-works {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: .03em;
+      transition: background .2s;
+    }
+    .btn-more-works:hover { background: #c55f00; color: #fff; }
+
+    .process-section { background: #1a2e31; padding: 60px 0; }
+    .process-list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .process-item {
+      font-size: 15px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 16px 20px;
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+    }
+    .process-item strong { color: var(--text); }
+
+    /* ── MODELS ── */
+    .models-section { background: #1a2e31; padding: 60px 0; }
+    .models-subhead {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 20px 0 16px;
+    }
+    .models-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .models-list li {
+      font-size: 15px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 16px 20px;
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+    .models-list li::before { content: none; }
+
+    /* ── ADVANTAGES ── */
+    .adv-section { background: #1a2e31; padding: 60px 0; }
+    .adv-list { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .adv-list li {
+      font-size: 15px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 16px 20px;
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+    .adv-list li::before { content: none; }
+
+    .cta-section {
+      background: #000;
+      padding: 56px 0;
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .cta-section p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 660px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .cta-section a.cta-highlight {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .btn-cta {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 7px 22px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: .03em;
+      transition: background .2s;
+      float: right;
+    }
+    .btn-cta:hover { background: #c55f00; opacity: 1; }
+
+    .testimonials-section {
+      background: var(--bg2);
+      padding: 60px 0;
+    }
+    .testimonials-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .test-card {
+      background: var(--bg3);
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 28px;
+      min-height: 120px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .test-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .footer-cta {
+      background: #fff;
+      text-align: center;
+      padding: 70px 32px;
+    }
+    .footer-cta h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+    .footer-cta p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 28px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-contacts { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-contacts span { font-size: 12px; color: var(--muted); }
+    .footer-contacts span b { color: var(--gold); font-weight: 500; }
+    .footer-copy { font-size: 11px; color: #555; }
+
+    /* ── GOAL SECTION ANIMATION ── */
+    @keyframes goalTitleIn {
+      0%   { opacity: 0; transform: translateY(-24px) scaleX(0.92); letter-spacing: .2em; }
+      60%  { opacity: 1; transform: translateY(4px) scaleX(1); letter-spacing: .02em; }
+      100% { opacity: 1; transform: translateY(0) scaleX(1); letter-spacing: normal; }
+    }
+    @keyframes goalTextIn {
+      0%   { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes goalLineGrow {
+      0%   { width: 0; }
+      100% { width: 48px; }
+    }
+
+    .goal-title {
+      opacity: 0;
+      position: relative;
+      display: inline-block;
+    }
+    .goal-title.animate {
+      animation: goalTitleIn .7s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    .goal-text {
+      opacity: 0;
+    }
+    .goal-text.animate {
+      animation: goalTextIn .7s cubic-bezier(.22,1,.36,1) .4s forwards;
+    }
+
+    /* ── MOTION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .hero-inner h1 {
+      opacity: 1;
+      white-space: normal;
+      border-right: 3px solid var(--gold);
+      animation: fadeIn .1s ease .1s both;
+    }
+    .hero-inner p {
+      opacity: 0;
+      animation: fadeUp .8s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    /* scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.from-left  { transform: translateX(-40px); }
+    .reveal.from-right { transform: translateX(40px); }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero h1 { font-size: 30px; }
+      .sec-heading { font-size: 18px; }
+      .sec-text { font-size: 14px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner  { padding: 0 20px; }
+
+      .nav-links, .nav-inner > .btn-nav { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { padding: 60px 20px; min-height: 360px; }
+      .hero h1 { font-size: 24px; }
+      .hero p  { font-size: 14px; }
+
+      .sec { padding: 40px 0; }
+      .goal-section { padding: 48px 0; }
+
+      .two-col { grid-template-columns: 1fr; gap: 24px; }
+      .two-col .img-box.reveal.from-left { order: 2; }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .gallery-more { text-align: center; margin-top: 20px; }
+
+      .test-grid { grid-template-columns: 1fr; }
+
+      .footer-cta { padding: 50px 20px; }
+      .footer-cta h2 { font-size: 18px; }
+      .footer-contacts { flex-direction: column; gap: 6px; }
+
+      .cta-section p { font-size: 13px; }
+      .btn-cta { display: block; margin: 12px 0 0; width: fit-content; }
+    }
+
+    @media (max-width: 420px) {
+      .hero h1 { font-size: 20px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .sec-heading { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Joorabchian <span style="color:var(--gold);">Group</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-nav">Let's talk</a>
+    <div class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#" class="active">Home</a>
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn-nav">Let's talk</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 id="hero-title"></h1>
+    <p id="hero-sub" style="opacity:0;">We collaborate with animation studios to handle production overflow,<br/>
+    deliver high-quality 3D work, and help you take on more projects,<br/>
+    without hiring in-house.</p>
+  </div>
+</section>
+
+<!-- YOUR CONCERNS -->
+<section class="sec sec-dark">
+  <div class="container">
+    <div class="two-col">
+      <div class="text-col reveal from-left">
+        <div class="sec-heading">Your Concerns</div>
+        <p class="sec-text">Industrial animation studios often hesitate to outsource complex technical projects remotely due to concerns around delivery reliability, technical accuracy, confidentiality, and scalability.</p>
+      </div>
+      <div class="img-box reveal from-right">
+        <img src="hero.jpg" alt="Concerns"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR SOLUTION -->
+<section class="sec sec-dark2">
+  <div class="container">
+    <div class="two-col">
+      <div class="img-box reveal from-left">
+        <img src="hero.jpg" alt="Solution"/>
+      </div>
+      <div class="text-col reveal from-right">
+        <div class="sec-heading">Our Solution</div>
+        <p class="sec-text">After years of collaborating with studios on industrial production, we have developed a structured remote industrial production framework designed to eliminate these risks and ensure predictable, high quality delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR GOAL: left-aligned, dark bg -->
+<section class="goal-section">
+  <div class="container">
+    <h2 class="goal-title">Our Goal is Simple</h2>
+    <p class="goal-text">To become a reliable, low-risk production partner that helps your studio deliver industrial projects with confidence.</p>
+  </div>
+</section>
+
+<!-- GALLERY: black bg, rounded cards, More Works button -->
+<section class="gallery-section" id="works">
+  <div class="container">
+    <h2 class="reveal">Collaboration Works</h2>
+    <div class="gallery-grid">
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 1"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 2"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 3"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 4"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 5"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 6"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 7"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 8"/></div>
+      <div class="g-item reveal"><img src="hero.jpg" alt="work 9"/></div>
+    </div>
+    <div class="gallery-more">
+      <a href="#works" class="btn-more-works reveal">More Works &rsaquo;&rsaquo;&rsaquo;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS: same card bg for all items + scroll reveal -->
+<section class="process-section">
+  <div class="container">
+    <div class="sec-heading reveal">Our Collaboration Process</div>
+    <div class="process-list">
+      <div class="process-item reveal"><strong>1. Alignment :</strong> Understanding your pipeline, standards, and expectations</div>
+      <div class="process-item reveal"><strong>2. Integration :</strong> Working within your tools, communication channels, and workflow</div>
+      <div class="process-item reveal"><strong>3. Production :</strong> Delivering assets, shots, or full sequences based on your needs</div>
+      <div class="process-item reveal"><strong>4. Delivery :</strong> On-time, structured, and ready for your final output</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section class="models-section" id="about">
+  <div class="container">
+    <div class="sec-heading reveal">Our Collaboration Models</div>
+    <div class="models-subhead reveal">Project-Based / Monthly Retainer</div>
+    <ul class="models-list">
+      <li class="reveal">Support for specific projects or production phases</li>
+      <li class="reveal">Modular support ( Modelling , Animation , Rendering )</li>
+      <li class="reveal">Full production framework</li>
+      <li class="reveal">Dedicated production capacity for ongoing collaboration</li>
+      <li class="reveal">Fixed monthly output</li>
+      <li class="reveal">Long-term partnership</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="adv-section">
+  <div class="container">
+    <div class="sec-heading reveal">Our Collaboration Advantages</div>
+    <ul class="adv-list">
+      <li class="reveal">NDA-compliant and white-label workflow</li>
+      <li class="reveal">We do not compete with studios.</li>
+      <li class="reveal">Centralized communication through a production lead</li>
+      <li class="reveal">Pipeline compatibility (Maya, 3ds Max, Blender, Unreal Engine, Unity, ...)</li>
+      <li class="reveal">Delivery reliability &amp; deadline risk management</li>
+      <li class="reveal">Technical accuracy &amp; engineering understanding</li>
+      <li class="reveal">Timezone flexibility — available 7/24</li>
+      <li class="reveal">We integrate into your existing pipeline and follow your production standards.</li>
+      <li class="reveal">Remote workflow (Slack, Trello, Frame.io, Google Meet, Zoom)</li>
+      <li class="reveal">Scale resources based on project size</li>
+      <li class="reveal">Handle multiple concurrent projects</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT CTA: dark bg, Let's talk = btn-nav style -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <p class="reveal">
+      For a detailed overview of our production workflow, sample timeline and pricing structures,
+      <strong>please contact me via Email / WhatsApp / Google Meet</strong> to receive our
+      <a href="#" class="cta-highlight">full production brief (PDF)</a> or discuss your concerns face to face.
+    </p>
+    <a href="#" class="btn-cta reveal">Let's talk</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS: white background -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="reveal">Testimonials</h2>
+    <div class="test-grid">
+      <div class="test-card reveal"><span class="test-label">1 — Client</span></div>
+      <div class="test-card reveal"><span class="test-label">2 — Client</span></div>
+      <div class="test-card reveal"><span class="test-label">3 — Client</span></div>
+      <div class="test-card reveal"><span class="test-label">4 — Client</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2 class="reveal" style="color:var(--gold);">Let's Help You Take on More Projects</h2>
+  <p class="reveal">Book a short call to explore how we can support your studio and expand your production capacity.</p>
+  <a href="#contact" class="btn-nav reveal" style="font-size:13px; padding:9px 28px;">Schedule a Meeting</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-contacts">
+      <span><b>Email :</b> Ali@joorabchian.com</span>
+      <span><b>WhatsApp :</b> 0090 9957680</span>
+      <span><b>LinkedIn :</b> Ali-Joorabchian2</span>
+    </div>
+    <div class="footer-copy">Copyright &copy; 2026 Joorabchian's</div>
+  </div>
+</footer>
+
+<script>
+  // ── Hamburger menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // ── Active nav link on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current || (current === '' && a.getAttribute('href') === '#')) {
+        a.classList.add('active');
+      }
+    });
+  });
+
+  // ── Typewriter for hero ──
+  const heroTitle = document.getElementById('hero-title');
+  const heroSub   = document.getElementById('hero-sub');
+  const fullText  = "Scale Your Animation Production Without Expanding Your Team";
+  let i = 0;
+
+  heroTitle.style.borderRight = '3px solid #E8B800';
+
+  function type() {
+    if (i <= fullText.length) {
+      heroTitle.textContent = fullText.slice(0, i);
+      i++;
+      setTimeout(type, 45);
+    } else {
+      heroTitle.style.borderRight = 'none';
+      heroSub.style.transition = 'opacity .8s ease';
+      heroSub.style.opacity = '1';
+    }
+  }
+  setTimeout(type, 400);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+        let delay = 0;
+        siblings.forEach((el, idx) => { if (el === entry.target) delay = idx * 80; });
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  // ── Goal section animation ──
+  const goalTitle = document.querySelector('.goal-title');
+  const goalText  = document.querySelector('.goal-text');
+  if (goalTitle && goalText) {
+    const goalObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          goalTitle.classList.remove('animate');
+          goalText.classList.remove('animate');
+          void goalTitle.offsetWidth;
+          goalTitle.classList.add('animate');
+          setTimeout(() => goalText.classList.add('animate'), 200);
+        } else {
+          goalTitle.classList.remove('animate');
+          goalText.classList.remove('animate');
+        }
+      });
+    }, { threshold: 0.3 });
+    goalObserver.observe(goalTitle);
+  }
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
